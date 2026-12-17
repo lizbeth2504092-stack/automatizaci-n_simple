@@ -12,13 +12,19 @@ def sanitizar(name):
     """
     # Lista de prefijos que queremos omitir para aislar el nombre real (ej. "precio de apple" -> "apple")
     prefixes = [
-        'la ', 'el ', 'de ', 'acción ', 'accion ', 
-        'precio de ', 'precio ', 'stock de ', 'stock ',
-        'valor de ', 'valor '
+        "cuál es ", "cual es ",
+        "la ", "el ", "de ", "una ", "un ",
+        "acción ", "accion ",
+        "precio de ", "precio ",
+        "stock de ", "stock ",
+        "valor de ", "valor ",
+        'temperatura actual ',
+        'temperatura ', 'clima ',
+        'tiempo ', 'actual ', 'en '
     ]
     
     # Convertir a minúsculas y quitar espacios en los extremos
-    name = name.lower().strip()
+    name = name.lower().strip().strip("¿?¡!").strip()
     
     changed = True
     # Bucle para eliminar prefijos de forma iterativa 
